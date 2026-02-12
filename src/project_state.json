@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Project \"BPA: blood pattern analysis for forensic investigation\" to accept a blood spatter image as input, classify the spatter into its respective category, and estimate/report the blood spatter angle.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Results UI does not clearly display the detected blood spatter type/category; needs an explicit labeled section or label rename."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-the-bpa-blood-pattern-analysis-app-flow-that-lets-a-user-upload-a-blood-spatter-image-jpg-png-preview-it-and-run-an-analysis-that-outputs-a-a-spatter-category-and-b-an-estimated-bloodstain-angle",
+      "title": "Create the BPA (Blood Pattern Analysis) app flow that lets a user upload a blood spatter image (JPG/PNG), preview it, and run an analysis that outputs (a) a spatter category and (b) an estimated bloodstain angle.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-client-side-image-processing-to-estimate-bloodstain-angle-from-a-selected-stain-region-using-the-standard-bloodstain-relationship-angle-arcsin-width-length-and-display-the-result-in-degrees-including-the-width-and-length-measurements-used",
+      "title": "Implement client-side image processing to estimate bloodstain angle from a selected stain region using the standard bloodstain relationship angle = arcsin(width/length) and display the result in degrees, including the width and length measurements used.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-client-side-heuristic-categorization-of-the-blood-spatter-image-into-a-set-of-predefined-categories-e-g-passive-drip-low-velocity-medium-velocity-high-velocity-mist-cast-off-arterial-like-based-on-measurable-features-from-the-image-selection-e-g-average-droplet-size-density-and-elongation-display-the-category-plus-the-feature-summary-used-to-reach-it",
+      "title": "Implement client-side heuristic categorization of the blood spatter image into a set of predefined categories (e.g., Passive/Drip, Low-velocity, Medium-velocity, High-velocity/Mist, Cast-off/Arterial-like) based on measurable features from the image/selection (e.g., average droplet size, density, and elongation). Display the category plus the feature summary used to reach it.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-backend-canister-api-to-store-and-retrieve-a-user-s-past-analyses-image-metadata-computed-results-keyed-by-the-authenticated-internet-identity-principal-so-users-can-revisit-previous-results",
+      "title": "Add a backend canister API to store and retrieve a user’s past analyses (image metadata + computed results), keyed by the authenticated Internet Identity principal, so users can revisit previous results.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-forensic-lab-visual-theme-colors-typography-spacing-and-components-consistently-across-the-app-screens-upload-analysis-results-history-avoiding-blue-purple-as-the-primary-palette",
+      "title": "Define and apply a coherent forensic-lab visual theme (colors, typography, spacing, and components) consistently across the app screens (upload, analysis results, history), avoiding blue/purple as the primary palette.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-in-app-request-changes-feedback-flow-that-lets-a-user-describe-what-changes-they-want-in-the-bpa-app-and-submit-that-message-for-later-review",
+      "title": "Add an in-app “Request Changes” / feedback flow that lets a user describe what changes they want in the BPA app, and submit that message for later review.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-analysis-results-ui-to-clearly-and-explicitly-display-the-detected-blood-spatter-type-by-adding-a-dedicated-clearly-labeled-section-e-g-spatter-type-that-shows-the-analysis-output-category-the-current-result-category",
+      "title": "Update the analysis results UI to clearly and explicitly display the detected blood spatter type by adding a dedicated, clearly labeled section (e.g., \"Spatter Type\") that shows the analysis output category (the current `result.category`).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create project BPA (blood pattern analysis) for forensic investigation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Allow users to input/upload a blood spatter image for analysis",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Categorize the blood spatter image into the appropriate spatter category",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Estimate and report the angle of the blood spatter from the image",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add a clear, explicitly labeled results section (e.g., “Spatter Type”) that displays the detected blood spatter type/category from the analysis output",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "BPA: blood pattern analysis for forensic investigation",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

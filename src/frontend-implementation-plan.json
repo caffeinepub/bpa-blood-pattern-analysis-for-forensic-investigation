@@ -1,0 +1,24 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add explicit Spatter Type section to analysis results UI",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Add a dedicated, clearly labeled \"Spatter Type\" section in the analysis results panel that displays the existing `result.category` value (presentation-only).",
+      "acceptanceCriteria": [
+        "After running an analysis, the results panel contains a clearly labeled section titled \"Spatter Type\" (or equivalent) that displays the detected spatter type value from `result.category`.",
+        "The spatter type value shown matches the existing classification output (no change to categorization logic).",
+        "All user-facing text added/changed for this update is in English.",
+        "The rest of the existing results content (impact angle, width/length, feature analysis, uncertainty warning, disclaimer) continues to render as before."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AnalysisResults.tsx",
+          "operation": "modify",
+          "description": "Update the results UI to include a dedicated section labeled \"Spatter Type\" that renders the existing `result.category` value (no computation changes). Use the existing shadcn-ui Card/Badge styling already present to keep layout consistent; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

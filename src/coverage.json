@@ -1,0 +1,37 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T18:30:28.161Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 1,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-7",
+        "summary": "Update the analysis results UI to clearly and explicitly display the detected blood spatter type by adding a dedicated, clearly labeled section (e.g., \"Spatter Type\") that shows the analysis output category (the current `result.category`).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AnalysisResults.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AnalysisResults.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/AnalysisResults.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

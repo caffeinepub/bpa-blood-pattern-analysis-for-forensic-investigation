@@ -1,0 +1,24 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-analysis-results-ui-to-clearly-and-explicitly-display-the-detected-blood-spatter-type-by-adding-a-dedicated-clearly-labeled-section-e-g-spatter-type-that-shows-the-analysis-output-category-the-current-result-category",
+      "featureTitle": "Update the analysis results UI to clearly and explicitly display the detected blood spatter type by adding a dedicated, clearly labeled section (e.g., \"Spatter Type\") that shows the analysis output category (the current `result.category`).",
+      "files": [
+        "frontend/src/components/AnalysisResults.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
