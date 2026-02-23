@@ -3,14 +3,14 @@
   "frontend/src/App.tsx": "Main application component with tabbed navigation between Analyze and History views, authentication header with feedback dialog integration, profile setup, and footer with attribution.",
   "frontend/src/components/AuthHeader.tsx": "Header component with authentication controls, user profile display, and a \"Request Changes\" button that opens the feedback dialog.",
   "frontend/src/components/ProfileSetupDialog.tsx": "Modal dialog for first-time user profile setup, prompting for name after Internet Identity login with flash prevention.",
-  "frontend/src/components/BpaWorkflow.tsx": "Main workflow component orchestrating image upload, region selection, analysis execution, results display, and save functionality.",
+  "frontend/src/components/BpaWorkflow.tsx": "Main workflow component with tabbed interface for switching between user upload and dataset selection modes, orchestrating image loading, region selection, analysis execution, results display, and save functionality.",
   "frontend/src/components/ImageUpload.tsx": "File upload component with JPG/PNG validation, drag-and-drop UI, and error handling for image loading.",
   "frontend/src/components/StainRegionSelector.tsx": "Interactive canvas component allowing users to draw selection boxes over uploaded images to isolate bloodstain regions for measurement.",
   "frontend/src/components/AnalysisResults.tsx": "Results display component showing a prominent \"Blood Spatter Type\" section at the top, followed by angle/dimension measurements, feature summary, and uncertainty warnings.",
   "frontend/src/components/HistoryPanel.tsx": "Table view of saved analyses with timestamp, category, angle, dimensions, and feature summaries for authenticated users.",
   "frontend/src/hooks/useUserProfile.ts": "React Query hooks for fetching and saving user profiles with proper loading state management to prevent modal flash.",
   "frontend/src/hooks/useAnalysisHistory.ts": "React Query hooks for loading user analyses and saving new analysis results with automatic cache invalidation.",
-  "frontend/src/lib/image/loadImage.ts": "Utility functions for loading images from files, converting to canvas, and extracting ImageData for analysis.",
+  "frontend/src/lib/image/loadImage.ts": "Utility functions for loading images from files or URLs, converting to canvas, and extracting ImageData for analysis.",
   "frontend/src/lib/bpa/types.ts": "TypeScript type definitions for analysis outputs, feature summaries, measurements, and feature data structures.",
   "frontend/src/lib/bpa/measurements.ts": "Client-side stain measurement logic using pixel thresholding to detect blood regions and calculate width/length dimensions.",
   "frontend/src/lib/bpa/angle.ts": "Impact angle calculation using arcsin(width/length) formula with ratio clamping and degree conversion.",
@@ -18,5 +18,7 @@
   "frontend/src/lib/bpa/categorize.ts": "Heuristic categorization logic mapping extracted features to bloodstain pattern categories with uncertainty handling.",
   "frontend/src/lib/bpa/analyze.ts": "Main analysis orchestrator combining measurement, angle calculation, feature extraction, and categorization into unified output.",
   "frontend/src/hooks/useFeedback.ts": "React Query mutation hook for submitting change requests to the backend via the requestChange API.",
-  "frontend/src/components/RequestChangesDialog.tsx": "Modal dialog component for submitting feedback with optional context selection, authentication prompts for unauthenticated users, loading/error/success states, and form reset on successful submission."
+  "frontend/src/components/RequestChangesDialog.tsx": "Modal dialog component for submitting feedback with optional context selection, authentication prompts for unauthenticated users, loading/error/success states, and form reset on successful submission.",
+  "frontend/src/lib/dataset/datasetManifest.ts": "Typed manifest listing all 170 dataset images organized by blood spatter pattern category with corrected paths pointing to /assets/generated/ directory where the actual image files are located.",
+  "frontend/src/components/DatasetBrowser.tsx": "Dataset browser component displaying thumbnails in a responsive grid with category filtering tabs, loading states, and image selection functionality that emits the selected image path."
 }

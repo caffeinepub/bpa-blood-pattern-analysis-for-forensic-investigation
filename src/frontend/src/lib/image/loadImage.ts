@@ -28,6 +28,22 @@ export async function loadImageFromFile(file: File): Promise<HTMLImageElement> {
   });
 }
 
+export async function loadImageFromUrl(url: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    
+    img.onload = () => {
+      resolve(img);
+    };
+
+    img.onerror = () => {
+      reject(new Error('Failed to load image from URL'));
+    };
+
+    img.src = url;
+  });
+}
+
 export function imageToCanvas(image: HTMLImageElement): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = image.width;

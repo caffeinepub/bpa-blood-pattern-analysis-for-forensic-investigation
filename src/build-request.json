@@ -1,53 +1,61 @@
 {
   "kind": "build_request",
-  "title": "Add clearly labeled blood spatter type section in analysis results",
-  "priority": "normal",
+  "title": "Fix dataset image loading into analysis workflow",
+  "priority": "high",
   "requirements": [
     {
-      "id": "REQ-7",
-      "text": "Update the analysis results UI to clearly and explicitly display the detected blood spatter type by adding a dedicated, clearly labeled section (e.g., \"Spatter Type\") that shows the analysis output category (the current `result.category`).",
+      "id": "REQ-11",
+      "text": "Fix the DatasetBrowser component's image selection handler to properly load the selected dataset image into the BpaWorkflow component, ensuring the selected image URL is passed correctly and the image is loaded using the loadImageFromUrl utility function",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4",
-          "msg-5",
-          "msg-11"
+          "msg-5"
         ],
         "quotes": [
-          "its not telling the type of spatter it is add the section where it tells the type of blood spatter that is present in the image",
-          "add the section where it tells the type of blood spatter that is present in the image .",
-          "yes"
+          "the image is not  being uploaded from the dataset"
         ]
       },
       "acceptanceCriteria": [
-        "After running an analysis, the results panel contains a clearly labeled section titled \"Spatter Type\" (or equivalent) that displays the detected spatter type value from `result.category`.",
-        "The spatter type value shown matches the existing classification output (no change to categorization logic).",
-        "All user-facing text added/changed for this update is in English.",
-        "The rest of the existing results content (impact angle, width/length, feature analysis, uncertainty warning, disclaimer) continues to render as before."
+        "When a user clicks on a dataset image thumbnail in the DatasetBrowser, the image loads successfully into the workflow",
+        "The loaded dataset image displays in the region selector canvas",
+        "The user can select a region and run analysis on the dataset image",
+        "The image loading mechanism works consistently for all dataset categories (passive, low-velocity, medium-velocity, high-velocity, cast-off, arterial)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Verify that the BpaWorkflow component correctly handles the dataset image source mode by properly receiving and processing the selected dataset image URL through its props or state management",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "the image is not  being uploaded from the dataset"
+        ]
+      },
+      "acceptanceCriteria": [
+        "BpaWorkflow component receives the selected dataset image URL when a user selects an image from the dataset browser",
+        "The component successfully loads the dataset image using the existing image loading infrastructure",
+        "The loaded image is properly stored in component state and displayed for region selection",
+        "Error handling properly reports any image loading failures to the user"
       ]
     }
   ],
   "constraints": [
-    "Frontend paths listed as immutable in SYSTEM_CONTEXT must not be edited (compose read-only UI components instead of modifying them).",
-    "Do not change the blood spatter categorization algorithm or analysis computation; this change is presentation-only."
+    "Do not modify the existing user upload functionality",
+    "Use the existing loadImageFromUrl utility function from frontend/src/lib/image/loadImage.ts",
+    "Maintain the dual-mode image source architecture (upload and dataset selection)",
+    "Do not change the dataset manifest structure or image paths in frontend/src/lib/dataset/datasetManifest.ts"
   ],
   "nonGoals": [
-    "Adding new spatter categories or changing how category is computed.",
-    "Adding or modifying backend canister APIs or stored analysis schema.",
-    "Changing the history table content/columns unless required to fulfill the explicit \"Spatter Type\" display in the results view."
+    "Adding new dataset images beyond the existing 170 images",
+    "Modifying the dataset browser UI layout or styling",
+    "Changing the analysis algorithm or feature extraction logic",
+    "Adding image format conversion or preprocessing"
   ],
   "imageRequirements": {
     "required": [],
     "edits": []
-  },
-  "userProfileUpdate": {
-    "goalsToAdd": [],
-    "goalsToRemove": [],
-    "preferencesToAdd": [],
-    "preferencesToRemove": [],
-    "miscToAdd": [],
-    "miscToRemove": [],
-    "fieldsToSet": {},
-    "fieldsToDelete": []
   }
 }

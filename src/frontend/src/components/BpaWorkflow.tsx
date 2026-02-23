@@ -2,24 +2,31 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AlertCircle, Save, Loader2 } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AlertCircle, Save, Loader2, Upload, Database } from 'lucide-react';
 import ImageUpload from './ImageUpload';
+import DatasetBrowser from './DatasetBrowser';
 import StainRegionSelector from './StainRegionSelector';
 import AnalysisResults from './AnalysisResults';
 import { analyzeBloodPattern } from '../lib/bpa/analyze';
+import { loadImageFromUrl } from '../lib/image/loadImage';
 import type { AnalysisOutput } from '../lib/bpa/types';
 import { useInternetIdentity } from '../hooks/useInternetIdentity';
 import { useSaveAnalysis } from '../hooks/useAnalysisHistory';
 import { toast } from 'sonner';
 
+type ImageSourceMode = 'upload' | 'dataset';
+
 export default function BpaWorkflow() {
   const { identity } = useInternetIdentity();
   const saveAnalysis = useSaveAnalysis();
+  const [sourceMode, setSourceMode] = useState<ImageSourceMode>('upload');
   const [uploadedImage, setUploadedImage] = useState<HTMLImageElement | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
   const [analysisResult, setAnalysisResult] = useState<AnalysisOutput | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadingDatasetImage, setLoadingDatasetImage] = useState(false);
 
   const isAuthenticated = !!identity;
 
@@ -28,6 +35,22 @@ export default function BpaWorkflow() {
     setSelectedRegion(null);
     setAnalysisResult(null);
     setError(null);
+  };
+
+  const handleDatasetImageSelect = async (imagePath: string) => {
+    setLoadingDatasetImage(true);
+    setError(null);
+    
+    try {
+      const image = await loadImageFromUrl(imagePath);
+      handleImageLoad(image);
+      toast.success('Dataset image loaded successfully');
+    } catch (err: any) {
+      setError(err.message || 'Failed to load dataset image');
+      toast.error('Failed to load dataset image');
+    } finally {
+      setLoadingDatasetImage(false);
+    }
   };
 
   const handleAnalyze = async () => {
@@ -69,6 +92,7 @@ export default function BpaWorkflow() {
         metadata: JSON.stringify({
           timestamp: new Date().toISOString(),
           region: selectedRegion,
+          source: sourceMode,
         }),
         expectedLifespan: 0,
         assessment: JSON.stringify({
@@ -87,17 +111,50 @@ export default function BpaWorkflow() {
     }
   };
 
+  const handleNewAnalysis = () => {
+    setUploadedImage(null);
+    setSelectedRegion(null);
+    setAnalysisResult(null);
+    setError(null);
+  };
+
   return (
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Upload Blood Spatter Image</CardTitle>
+          <CardTitle>Select Image Source</CardTitle>
           <CardDescription>
-            Select a JPG or PNG image of a blood spatter pattern for analysis
+            Choose to upload your own image or select from our dataset of 200 blood spatter patterns
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ImageUpload onImageLoad={handleImageLoad} />
+          <Tabs value={sourceMode} onValueChange={(v) => setSourceMode(v as ImageSourceMode)}>
+            <TabsList className="grid w-full grid-cols-2 mb-6">
+              <TabsTrigger value="upload" className="flex items-center gap-2">
+                <Upload className="w-4 h-4" />
+                Upload Image
+              </TabsTrigger>
+              <TabsTrigger value="dataset" className="flex items-center gap-2">
+                <Database className="w-4 h-4" />
+                Select from Dataset
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="upload">
+              <ImageUpload onImageLoad={handleImageLoad} />
+            </TabsContent>
+
+            <TabsContent value="dataset">
+              {loadingDatasetImage ? (
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+                  <span className="ml-3 text-muted-foreground">Loading image...</span>
+                </div>
+              ) : (
+                <DatasetBrowser onSelectImage={handleDatasetImageSelect} />
+              )}
+            </TabsContent>
+          </Tabs>
         </CardContent>
       </Card>
 
@@ -169,12 +226,7 @@ export default function BpaWorkflow() {
               )}
             </Button>
             <Button
-              onClick={() => {
-                setUploadedImage(null);
-                setSelectedRegion(null);
-                setAnalysisResult(null);
-                setError(null);
-              }}
+              onClick={handleNewAnalysis}
               variant="outline"
               size="lg"
             >

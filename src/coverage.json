@@ -1,25 +1,33 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-12T18:30:28.161Z",
+  "generatedAt": "2026-02-23T01:29:11.695Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 1,
-    "implemented": 1,
+    "total": 2,
+    "implemented": 0,
     "items": [
       {
-        "id": "REQ-7",
-        "summary": "Update the analysis results UI to clearly and explicitly display the detected blood spatter type by adding a dedicated, clearly labeled section (e.g., \"Spatter Type\") that shows the analysis output category (the current `result.category`).",
-        "status": "implemented",
+        "id": "REQ-11",
+        "summary": "Fix the DatasetBrowser component's image selection handler to properly load the selected dataset image into the BpaWorkflow component, ensuring the selected image URL is passed correctly and the image is loaded using the loadImageFromUrl utility function",
+        "status": "missing",
         "plannedFiles": [
-          "frontend/src/components/AnalysisResults.tsx"
+          "frontend/src/components/DatasetBrowser.tsx",
+          "frontend/src/components/BpaWorkflow.tsx"
         ],
-        "matchedFiles": [
-          "frontend/src/components/AnalysisResults.tsx"
-        ]
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Verify that the BpaWorkflow component correctly handles the dataset image source mode by properly receiving and processing the selected dataset image URL through its props or state management",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/BpaWorkflow.tsx"
+        ],
+        "matchedFiles": []
       }
     ]
   },
@@ -28,7 +36,7 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/components/AnalysisResults.tsx",
+    "frontend/src/lib/dataset/datasetManifest.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

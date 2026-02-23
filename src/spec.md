@@ -1,10 +1,11 @@
 # Specification
 
 ## Summary
-**Goal:** Make the analysis results UI explicitly show the detected blood spatter type.
+**Goal:** Fix dataset image loading so users can select and analyze bloodstain pattern images from the built-in dataset.
 
 **Planned changes:**
-- Add a dedicated, clearly labeled results section (e.g., “Spatter Type”) that displays the existing `result.category` value.
-- Ensure the new label/value renders alongside the current results content without changing any analysis logic or existing fields.
+- Fix the DatasetBrowser component to properly pass selected dataset image URLs to the BpaWorkflow component
+- Ensure BpaWorkflow correctly receives and loads dataset images using the existing loadImageFromUrl utility function
+- Verify image loading works consistently across all dataset categories (passive, low-velocity, medium-velocity, high-velocity, cast-off, arterial)
 
-**User-visible outcome:** After running an analysis, users see a clearly labeled “Spatter Type” section in the results panel showing the detected spatter category.
+**User-visible outcome:** Users can click on any dataset image thumbnail in the DatasetBrowser and have it automatically load into the analysis workflow for region selection and bloodstain pattern analysis.

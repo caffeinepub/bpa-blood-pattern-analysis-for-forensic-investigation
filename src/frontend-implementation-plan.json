@@ -1,22 +1,44 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add explicit Spatter Type section to analysis results UI",
+  "title": "Fix dataset image loading into analysis workflow",
   "requirements": [
     {
-      "id": "REQ-7",
-      "summary": "Add a dedicated, clearly labeled \"Spatter Type\" section in the analysis results panel that displays the existing `result.category` value (presentation-only).",
+      "id": "REQ-11",
+      "summary": "Fix DatasetBrowser to properly pass selected dataset image to BpaWorkflow",
       "acceptanceCriteria": [
-        "After running an analysis, the results panel contains a clearly labeled section titled \"Spatter Type\" (or equivalent) that displays the detected spatter type value from `result.category`.",
-        "The spatter type value shown matches the existing classification output (no change to categorization logic).",
-        "All user-facing text added/changed for this update is in English.",
-        "The rest of the existing results content (impact angle, width/length, feature analysis, uncertainty warning, disclaimer) continues to render as before."
+        "When a user clicks on a dataset image thumbnail in the DatasetBrowser, the image loads successfully into the workflow",
+        "The loaded dataset image displays in the region selector canvas",
+        "The user can select a region and run analysis on the dataset image",
+        "The image loading mechanism works consistently for all dataset categories (passive, low-velocity, medium-velocity, high-velocity, cast-off, arterial)"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/AnalysisResults.tsx",
+          "path": "frontend/src/components/DatasetBrowser.tsx",
           "operation": "modify",
-          "description": "Update the results UI to include a dedicated section labeled \"Spatter Type\" that renders the existing `result.category` value (no computation changes). Use the existing shadcn-ui Card/Badge styling already present to keep layout consistent; verify the component's usage instructions before implementing."
+          "description": "Add an onImageSelect callback prop that accepts a dataset image object and triggers when a user clicks on a thumbnail. Pass the selected image's URL to the parent component (BpaWorkflow) so it can load the image using the loadImageFromUrl utility function."
+        },
+        {
+          "path": "frontend/src/components/BpaWorkflow.tsx",
+          "operation": "modify",
+          "description": "Add handler for dataset image selection from DatasetBrowser. When a dataset image is selected, call loadImageFromUrl with the image URL to load it into state. Ensure the loaded image is set as the current working image and displayed in the StainRegionSelector canvas. Maintain the existing user upload functionality while adding this dataset selection path. Use the existing loadImageFromUrl utility function from frontend/src/lib/image/loadImage.ts as required by the constraint."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Verify BpaWorkflow correctly handles dataset image source mode",
+      "acceptanceCriteria": [
+        "BpaWorkflow component receives the selected dataset image URL when a user selects an image from the dataset browser",
+        "The component successfully loads the dataset image using the existing image loading infrastructure",
+        "The loaded image is properly stored in component state and displayed for region selection",
+        "Error handling properly reports any image loading failures to the user"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BpaWorkflow.tsx",
+          "operation": "modify",
+          "description": "Ensure the component state properly tracks the image source mode (user upload vs dataset selection). Add error handling with user-facing error messages for dataset image loading failures. Verify that the loaded dataset image URL is correctly stored and the image is displayed in the StainRegionSelector component for region selection. Maintain dual-mode image source architecture as required by the constraint."
         }
       ]
     }

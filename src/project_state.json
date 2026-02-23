@@ -1,10 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 7,
+  "projectStateVersion": 11,
   "summary": "Project \"BPA: blood pattern analysis for forensic investigation\" to accept a blood spatter image as input, classify the spatter into its respective category, and estimate/report the blood spatter angle.",
   "architectural_notes": [],
   "known_issues": [
-    "Results UI does not clearly display the detected blood spatter type/category; needs an explicit labeled section or label rename."
+    "Results UI does not clearly display the detected blood spatter type/category; needs an explicit labeled section or label rename.",
+    "Dataset image selection is not working; images from the built-in dataset are not being loaded/uploaded into the analysis workflow."
   ],
   "isFixRequest": true,
   "existing_features": [
@@ -63,6 +64,22 @@
         "REQ-7"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-add-a-dataset-browser-ui-component-that-displays-thumbnails-of-the-200-built-in-blood-spatter-images-in-a-scrollable-grid-allowing-users-to-preview-and-select-any-image-to-load-into-the-analysis-workflow",
+      "title": "Add a dataset browser UI component that displays thumbnails of the 200 built-in blood spatter images in a scrollable grid, allowing users to preview and select any image to load into the analysis workflow",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-bpaworkflow-component-to-support-two-image-source-modes-1-user-upload-existing-functionality-and-2-dataset-selection-new-functionality-ensuring-both-modes-seamlessly-integrate-with-the-existing-region-selection-and-analysis-pipeline",
+      "title": "Update the BpaWorkflow component to support two image source modes: (1) user upload (existing functionality) and (2) dataset selection (new functionality), ensuring both modes seamlessly integrate with the existing region selection and analysis pipeline",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -94,6 +111,36 @@
       "id": "AR-5",
       "summary": "Add a clear, explicitly labeled results section (e.g., “Spatter Type”) that displays the detected blood spatter type/category from the analysis output",
       "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add a built-in dataset of 200 blood spatter images provided by the system, while keeping the existing user upload feature",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a built-in dataset of 200 blood spatter images as static assets in the frontend (frontend/public/assets/dataset/) that users can browse and select for analysis",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Fix the DatasetBrowser component's image selection handler to properly load the selected dataset image into the BpaWorkflow component, ensuring the selected image URL is passed correctly and the image is loaded using the loadImageFromUrl utility function",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Verify that the BpaWorkflow component correctly handles the dataset image source mode by properly receiving and processing the selected dataset image URL through its props or state management",
+      "reqIds": [
+        "REQ-12"
+      ],
       "status": "pending"
     }
   ],
